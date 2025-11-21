@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "465596948316",
+    "project_id": "authtask-f750b",
+    "storage_bucket": "authtask-f750b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:465596948316:android:c60dd442c356e392282b99",
+        "android_client_info": {
+          "package_name": "com.example.e_c_task"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDakAaA-X4segklDTFtERc98PraI03aqbk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
