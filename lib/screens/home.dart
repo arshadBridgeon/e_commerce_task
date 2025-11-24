@@ -2,7 +2,6 @@ import 'package:e_c_task/const/app_color.dart';
 import 'package:e_c_task/screens/login.dart';
 import 'package:e_c_task/screens/product_detailpage.dart';
 import 'package:e_c_task/service/auth_service.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../model/product_model.dart';
@@ -35,7 +34,25 @@ class _HomePgeState extends State<HomePge> {
       filteredProducts = data;
     });
   }
+  
+  void openDialog(){
+    showDialog(context: context, builder: (context) => AlertDialog(
+      title: Text('Log Out'),
+      actions: [
 
+         TextButton(onPressed: (){
+          Navigator.pop(context);
+        }, child: Text('Cancel')),
+        ElevatedButton(onPressed: (){
+          Navigator.pop(context);
+          firebaseService.logout();
+          Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => LoginPage(),));
+        }, child: Text('Conform')),
+       
+      ],
+    ),);
+  }
+  
   void search(String query) {
     final suggestion = products.where((item) {
       final titleLower = item.title.toLowerCase();
@@ -60,8 +77,7 @@ class _HomePgeState extends State<HomePge> {
         centerTitle: true,
         actions: [
           IconButton(onPressed: (){
-            firebaseService.logout();
-            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => LoginPage(),));
+            openDialog();
           }, icon: Icon(Icons.logout))
         ],
       ),
@@ -69,7 +85,6 @@ class _HomePgeState extends State<HomePge> {
           ? Center(child: CircularProgressIndicator())
           : Column(
               children: [
-                
                 Padding(
                   padding: const EdgeInsets.all(12.0),
                   child: TextField(
